@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b12">
+  <meta name="description" content="500 punchlines françaises originales : provocation, séduction, dark, trash talk et double sens.">
+  <title>REAP // AFTER DARK — Générateur de punchlines</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/phrases.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="REAP After Dark — accueil">
+        <span class="brand-main">REAP<span>//</span></span>
+        <span class="brand-sub">AFTER DARK</span>
+      </a>
+      <button class="favorite-toggle" id="open-favorites" type="button" aria-haspopup="dialog">
+        <span class="heart-icon" aria-hidden="true">♡</span> <span>Favoris</span><span class="favorite-count" id="favorite-count">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="layout" aria-label="Générateur de punchlines">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> THE DARK SIDE OF WORDS</p>
+            <h1>PARLE.<br>OU <em>TREMBLE.</em></h1>
+            <p class="hero-description">Un peu de charme.<br>Beaucoup de chaos.</p>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+            <div class="art-glow"></div>
+            <div class="apparition">
+              <div class="shoulders"></div><div class="hood"></div>
+              <div class="hood-shadow"></div><div class="mask"></div>
+              <div class="mask-plane"></div><div class="eye eye-left"></div><div class="eye eye-right"></div>
+              <div class="mouth"></div><div class="chin"></div>
+            </div>
+            <div class="art-lines"></div>
+          </div>
+          <div class="hero-footer"><span class="status-dot"></span> <span>MODE CHAOS ACTIVÉ</span></div>
+        </div>
+
+        <div class="console">
+          <div class="console-heading">
+            <div><p class="eyebrow accent">TON ARSENAL DE MOTS</p><h2>Choisis ton chaos.</h2></div>
+            <div class="catalogue-count"><strong id="total-count">500</strong><span>punchlines</span></div>
+          </div>
+
+          <fieldset class="filters">
+            <legend>Ambiance</legend>
+            <div id="categories" class="categories" role="group" aria-label="Ambiances"></div>
+          </fieldset>
+          <fieldset class="filters">
+            <legend>Intensité</legend>
+            <div id="intensities" class="intensities" role="group" aria-label="Intensités"></div>
+          </fieldset>
+
+          <section class="quote-card" aria-label="Punchline actuelle">
+            <div class="quote-top">
+              <span class="quote-mark" aria-hidden="true">“</span>
+              <span class="quote-tag" id="quote-tag">😈 Provocation</span>
+            </div>
+            <blockquote id="quote" aria-live="polite" aria-atomic="true">Tu voulais attirer mon attention ? Félicitations, tu viens de compliquer ta soirée.</blockquote>
+            <div class="quote-bottom">
+              <span>— REAP // AFTER DARK</span>
+              <div class="intensity-rating" aria-label="Intensité de la phrase" id="rating"></div>
+            </div>
+          </section>
+
+          <div class="action-row">
+            <button type="button" class="primary" id="next"><span class="reroll" aria-hidden="true">⟳</span> <span>Nouvelle punchline</span></button>
+            <button type="button" class="icon-button" id="copy" aria-label="Copier la phrase" title="Copier la phrase"><span aria-hidden="true" class="copy-icon"></span></button>
+            <button type="button" class="icon-button" id="save" aria-label="Ajouter aux favoris" aria-pressed="false" title="Ajouter aux favoris"><span aria-hidden="true">♡</span></button>
+            <button type="button" class="icon-button" id="share" aria-label="Partager la phrase" title="Partager la phrase"><span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="progress">
+            <div class="progress-meta"><span id="cycle">1 / 500 dans ce cycle</span><span id="remaining">499 à découvrir</span></div>
+            <div class="progress-track"><div id="progress-bar"></div></div>
+          </div>
+          <p class="shortcut">Raccourcis : <kbd>Espace</kbd> nouvelle phrase · <kbd>C</kbd> copier · <kbd>F</kbd> favori</p>
+          <noscript><p class="notice">Active JavaScript pour utiliser le générateur.</p></noscript>
+        </div>
+      </section>
+      <p class="disclaimer">Création de fan, non officielle. Punchlines originales inspirées d’une ambiance sombre et gaming ; elles ne sont pas des citations de Blizzard Entertainment. Overwatch et Reaper appartiennent à leurs ayants droit.</p>
+    </main>
+    <footer><span>REAP<span class="accent">//</span> AFTER DARK</span><span>Fait pour le côté obscur. <span aria-hidden="true">✦</span></span></footer>
+  </div>
+
+  <dialog id="favorites-dialog" aria-labelledby="favorites-title">
+    <div class="drawer-header"><div><p class="eyebrow accent">TA COLLECTION</p><h2 id="favorites-title">Favoris <span id="drawer-count">0</span></h2></div><button id="close-favorites" class="icon-button" type="button" aria-label="Fermer">×</button></div>
+    <div class="drawer-intro">Tes punchlines préférées, conservées sur cet appareil.</div>
+    <div id="favorites-list" class="favorites-list"></div>
+    <div class="drawer-actions"><button type="button" class="secondary-button" id="export-favorites">Exporter en .txt</button><button type="button" class="secondary-button danger" id="clear-favorites">Tout supprimer</button></div>
+    <div id="drawer-message" role="status" aria-live="polite"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
